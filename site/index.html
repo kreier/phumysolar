@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phu My Hung Solar Station (phumy2 / PHUMY)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span>☀️</span>
+        <span data-i18n="brandTitle">Phu My Hung Solar</span>
+        <span class="brand-badge">phumy2 / PHUMY</span>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#overview" data-i18n="navOverview">Overview</a>
+        <a href="#explorer" data-i18n="navExplorer">Historic Data</a>
+        <a href="#hardware" data-i18n="navHardware">Hardware</a>
+        <a href="#firmware" data-i18n="navFirmware">Firmware &amp; Changelog</a>
+        <a href="#roadmap" data-i18n="navRoadmap">Future Upgrades</a>
+      </nav>
+
+      <div class="controls-group">
+        <div class="lang-switch" role="group" aria-label="Language selector">
+          <button class="lang-btn active" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="de">DE</button>
+          <button class="lang-btn" data-lang="vi">VI</button>
+        </div>
+        <button id="themeToggle" class="theme-btn" type="button">🌙 Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Overview -->
+    <section id="overview">
+      <div class="card hero-card">
+        <div>
+          <h1 data-i18n="heroTitle">Phu My Hung Solar Station (phumy2 / PHUMY)</h1>
+          <p class="hero-subtitle" data-i18n="heroSubtitle">
+            Continuous solar, LiPo battery, and temperature monitoring in Ho Chi Minh City since June 2020 — powered by a WEMOS LOLIN32 Lite (0.063 mA deep sleep) and a 2000 mAh LiPo battery.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://kreier.github.io/solar/" target="_blank" rel="noopener" data-i18n="btnLive">
+              Live Telemetry &amp; Web Flasher (PHUMY)
+            </a>
+            <a class="btn" href="https://kreier.github.io/solardata/#explore?station=phumy2" target="_blank" rel="noopener" data-i18n="btnOldExplorer">
+              Original solardata Explorer
+            </a>
+            <a class="btn" href="https://github.com/kreier/phumysolar" target="_blank" rel="noopener" data-i18n="btnRepo">
+              GitHub Repository
+            </a>
+          </div>
+        </div>
+        <div class="media-box">
+          <img src="images/2020-05-16_setup.jpg" alt="Phu My Hung Solar Station Hardware Setup" />
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-label" data-i18n="kpiSleepLabel">Deep Sleep Current</div>
+          <div class="kpi-value">0.063 mA</div>
+          <div class="kpi-sub" data-i18n="kpiSleepSub">WEMOS LOLIN32 Lite</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label" data-i18n="kpiBatteryLabel">2000 mAh LiPo Runtime</div>
+          <div class="kpi-value" data-i18n="kpiBatteryVal">&gt;150 Days</div>
+          <div class="kpi-sub" data-i18n="kpiBatterySub">4.9 mV/day since Nov 21, 2026 (vs 36d in 2020)</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label" data-i18n="kpiRecordsLabel">Historic Readings</div>
+          <div class="kpi-value">419,525</div>
+          <div class="kpi-sub" data-i18n="kpiRecordsSub">Jun 2020 – Oct 2026 (phumy2)</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label" data-i18n="kpiOtaLabel">Firmware Updates</div>
+          <div class="kpi-value" data-i18n="kpiOtaVal">OTA Active</div>
+          <div class="kpi-sub" data-i18n="kpiOtaSub">kreier/solar (since Nov 2026)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Data Explorer -->
+    <section id="explorer">
+      <div class="card">
+        <h2 class="section-title" data-i18n="explorerTitle">Interactive Historic Data Explorer (2020–2026)</h2>
+
+        <div class="explorer-toolbar">
+          <div class="control-field">
+            <label for="yearSelect" data-i18n="lblYear">Year</label>
+            <select id="yearSelect">
+              <option value="all" selected data-i18n="optAllYears">All Years (2020–2026)</option>
+              <option value="2020">2020</option>
+              <option value="2021">2021</option>
+              <option value="2022">2022</option>
+              <option value="2023">2023</option>
+              <option value="2024">2024</option>
+              <option value="2026">2026</option>
+            </select>
+          </div>
+
+          <div class="control-field">
+            <label for="granularitySelect" data-i18n="lblGranularity">Granularity</label>
+            <select id="granularitySelect">
+              <option value="daily" selected data-i18n="optDaily">Daily</option>
+              <option value="hourly" data-i18n="optHourly">Hourly</option>
+            </select>
+          </div>
+
+          <div class="control-field">
+            <label for="metricSelect" data-i18n="lblMetric">Metric</label>
+            <select id="metricSelect">
+              <option value="lipo2_v" selected data-i18n="metricLipo">LiPo Battery Voltage (V)</option>
+              <option value="solar2_v" data-i18n="metricSolar">Solar Voltage (V)</option>
+              <option value="temp_c" data-i18n="metricTemp">Temperature (°C)</option>
+              <option value="power_mw" data-i18n="metricPower">Estimated Solar Power (mW @ 48 Ω)</option>
+              <option value="current2_a" data-i18n="metricCurrent">Current Channel 2 (A)</option>
+            </select>
+          </div>
+
+          <div class="control-field">
+            <label for="dateFilter" data-i18n="lblFilter">Date Filter</label>
+            <input id="dateFilter" type="text" placeholder="e.g. 2023-05" />
+          </div>
+
+          <button id="downloadCsvBtn" class="btn" type="button" data-i18n="btnDownloadCsv">Download CSV</button>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-label" data-i18n="statPoints">Data Points</div>
+            <div class="kpi-value" id="statPointsVal">–</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label" data-i18n="statAvg">Average</div>
+            <div class="kpi-value" id="statAvgVal">–</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label" data-i18n="statMin">Minimum</div>
+            <div class="kpi-value" id="statMinVal">–</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label" data-i18n="statMax">Maximum</div>
+            <div class="kpi-value" id="statMaxVal">–</div>
+          </div>
+        </div>
+
+        <div class="chart-wrapper">
+          <canvas id="historyChart"></canvas>
+          <div id="chartTooltip" class="chart-tooltip"></div>
+        </div>
+
+        <div class="status-bar">
+          <span id="statusText">Loading...</span>
+          <button id="toggleTableBtn" class="btn" type="button" data-i18n="tableToggle">Show / Hide Data Table</button>
+        </div>
+
+        <div id="tableContainer" class="table-wrap" hidden>
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="colTime">Timestamp</th>
+                <th data-i18n="colSamples">Samples</th>
+                <th data-i18n="colAvg">Avg</th>
+                <th data-i18n="colMin">Min</th>
+                <th data-i18n="colMax">Max</th>
+              </tr>
+            </thead>
+            <tbody id="dataTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hardware & Pinout -->
+    <section id="hardware">
+      <div class="card">
+        <h2 class="section-title" data-i18n="hardwareTitle">Hardware &amp; Pinout</h2>
+        <p data-i18n="hwDesc">
+          The station uses a WEMOS LOLIN32 Lite ESP32 board (0.063 mA deep sleep) with resistor voltage dividers and an analog temperature sensor, powered by a 2000 mAh LiPo battery.
+        </p>
+
+        <div class="two-col">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="pinColPin">ESP32 Pin</th>
+                  <th data-i18n="pinColChannel">ADC Channel</th>
+                  <th data-i18n="pinColSignal">Sensor / Signal</th>
+                  <th data-i18n="pinColDivider">Divider / Formula</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>GPIO 32</code></td>
+                  <td><code>ADC1_CH4</code></td>
+                  <td data-i18n="pinTemp">Ambient Temperature (10 mV/°C)</td>
+                  <td>1:1 (<code>mv * 0.1 = °C</code>)</td>
+                </tr>
+                <tr>
+                  <td><code>GPIO 34</code></td>
+                  <td><code>ADC1_CH6</code></td>
+                  <td data-i18n="pinSolar">Solar Panel Voltage (48 Ω static load)</td>
+                  <td>1kΩ : 1kΩ (2:1, ≤145 mV deadband)</td>
+                </tr>
+                <tr>
+                  <td><code>GPIO 35</code></td>
+                  <td><code>ADC1_CH7</code></td>
+                  <td data-i18n="pinLipo">LiPo Battery Voltage (2000 mAh)</td>
+                  <td>10kΩ : 10kΩ (2:1)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="media-box">
+            <img src="images/20200605_circuit.png" alt="2020 Circuit Diagram" />
+            <div class="media-caption" data-i18n="capCircuit">Original 2020 resistor divider &amp; sensor circuit</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Firmware & Changelog -->
+    <section id="firmware">
+      <div class="card">
+        <h2 class="section-title" data-i18n="firmwareTitle">Firmware Evolution &amp; Changelog</h2>
+        <div class="two-col">
+          <ul class="timeline-list">
+            <li class="timeline-item">
+              <div class="timeline-date" data-i18n="fw2020Date">2020 – Nov 2026 • aisvn-data/solarpower</div>
+              <p data-i18n="fw2020Desc">
+                ESP32 deep sleep sketch posting via IFTTT Maker Webhooks to Google Sheets (auto-splitting every 2,000 rows across phumy2, phumy2a, phumy2b). Battery lasted up to 36 days.
+              </p>
+            </li>
+            <li class="timeline-item">
+              <div class="timeline-date" data-i18n="fw2026LimitDate">Nov 2026 • IFTTT 1,000/month Rate Limit</div>
+              <p data-i18n="fw2026LimitDesc">
+                Legacy IFTTT account hit the 1,000 submissions/month ceiling, sparking the creation of kreier/solar with Cloudflare Worker + D1 storage and OTA updates.
+              </p>
+            </li>
+            <li class="timeline-item">
+              <div class="timeline-date" data-i18n="fw2026NowDate">Nov 21, 2026 14:00 – Present • kreier/solar</div>
+              <p data-i18n="fw2026NowDesc">
+                Running purely on 2000 mAh LiPo battery at 4.9 mV/day (&gt;150 days projected runtime) with multiple successful OTA updates and 48 Ω static load power derivation.
+              </p>
+            </li>
+          </ul>
+
+          <div>
+            <h3 data-i18n="fwArchiveHeading">Archived .ino Sketches</h3>
+            <ul>
+              <li><code>firmware/legacy/SolarAISVN_v0.1.ino</code> (2020 initial IFTTT prototype)</li>
+              <li><code>firmware/legacy/solarmeter_aisvn.ino</code> (7-channel IFTTT + bootCount)</li>
+              <li><code>firmware/legacy/SolarAISVN_v0.9.ino</code> (9-channel + <code>reg_b</code> sleep ADC fix)</li>
+              <li><code>firmware/legacy/SolarAISVN2_v0.2.ino</code> (6-channel + RTC GPIO load control)</li>
+              <li><code>firmware/calibration/measure_phumy.ino</code> (Phu My Hung 100× ADC calibration)</li>
+              <li><code>firmware/current/solar.ino</code> (<code>kreier/solar</code> v1.2.1-canary entry point)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Future Upgrades -->
+    <section id="roadmap">
+      <div class="two-col">
+        <div class="card">
+          <h2 class="section-title" data-i18n="roadLoadTitle">Programmable Solar Load</h2>
+          <p data-i18n="roadLoadDesc">
+            Replace the fixed 48 Ω (2 × 24 Ω) resistor load with an ESP32-controlled programmable load and INA3221 current sensor to measure true solar power (P = V × I) and I–V curves.
+          </p>
+        </div>
+        <div class="card">
+          <h2 class="section-title" data-i18n="roadChargeTitle">Switchable LiPo Solar Charger</h2>
+          <p data-i18n="roadChargeDesc">
+            Add an ESP32-switchable LiPo charging module between the solar panel and 2000 mAh battery to harvest solar energy automatically while isolating the panel during measurements.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container" data-i18n="footerText">
+      Phu My Hung Solar Station Documentation • Built with GitHub Actions
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

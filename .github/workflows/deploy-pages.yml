@@ -1,0 +1,64 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify site scripts and i18n keys
+        run: |
+          node --check site/app.js
+          node --check site/i18n.js
+          node -e '
+            import("./site/i18n.js").then(({ TRANSLATIONS }) => {
+              const fs = require("fs");
+              const html = fs.readFileSync("site/index.html", "utf8");
+              const keys = [...html.matchAll(/data-i18n="([^"]+)"/g)].map(m => m[1]);
+              for (const lang of ["en", "de", "vi"]) {
+                for (const k of keys) {
+                  if (!(k in TRANSLATIONS[lang])) {
+                    throw new Error(`Missing ${lang} translation for ${k}`);
+                  }
+                }
+              }
+              console.log(`Verified ${keys.length} i18n keys across en, de, vi.`);
+            });
+          '
+
+  deploy:
+    needs: verify
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v4
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: './site'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
