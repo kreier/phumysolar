@@ -60,6 +60,13 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v4
 
+      - name: Generate /api/v1/status.json
+        uses: kreier/status-api/.github/actions/generate-status@main
+        with:
+          site_dir: './site'
+          build_type: 'static'
+          source_path: '.'
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
