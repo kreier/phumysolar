@@ -1,5 +1,7 @@
 # phumysolar — Phu My Hung Solar Station (`phumy2` / `PHUMY`)
 
+![GitHub License](https://img.shields.io/github/license/kreier/phumysolar)
+
 Hardware, firmware archive, Architecture Decision Records (ADRs), and interactive historic data explorer for the **Phu My Hung solar monitoring station** in Ho Chi Minh City, Vietnam — operating since **June 2020** on a **WEMOS LOLIN32 Lite (ESP32)** (`0.063 mA` deep sleep) and a **2000 mAh LiPo battery**.
 
 - **Historic Data Explorer (2020–2026)**: Deployed from [`site/`](site/) via GitHub Actions (English, German, Vietnamese; Light & Dark mode)
